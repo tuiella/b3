@@ -98,7 +98,11 @@ footer{margin-top:60px;color:var(--muted);font-size:13px}
 .part small{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
 .part+p.lead{color:var(--muted);margin:8px 0 0;max-width:62ch}
 header .sub,header .back{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:4px}
-header .sub{margin-top:18px}header p.note{margin-top:10px;font-size:14px}header .back{margin-bottom:18px;font-size:13px;color:var(--muted)}
+header .sub{margin-top:18px}
+header{position:relative}
+header .hub{position:absolute;top:0;right:0;display:inline-flex;align-items:center;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:6px 14px;border-radius:4px}
+header .hub:hover,header .hub:focus-visible{border-color:var(--ink);outline:none}
+@media (max-width:560px){header .hub{position:static;margin-bottom:16px}}header p.note{margin-top:10px;font-size:14px}header .back{margin-bottom:18px;font-size:13px;color:var(--muted)}
 header .sub:hover,header .back:hover,header .sub:focus-visible,header .back:focus-visible{border-color:var(--red);color:var(--ink);outline:none}
 nav.cats .grp{font-family:var(--mono);font-size:11px;color:var(--muted);align-self:center;margin-left:6px;letter-spacing:.06em}
 .stage.wide{aspect-ratio:16/9}
@@ -729,6 +733,7 @@ table.web tr:last-child td{border-bottom:0}
 
 <div class="wrap">
 <header>
+  <a class="hub" href="https://tuiella.github.io/b3/">B3 아티클 모음</a>
   <h1>UI 용어집<span>.</span></h1>
   <p>화면을 이루는 UI 컴포넌트의 이름을 실제 화면 조각으로 모았습니다. 이름을 알아야 찾아보고, 요청하고, 이야기할 수 있습니다. 비슷해서 헷갈리는 컴포넌트와의 차이도 함께 적었습니다.</p>
   <p class="note">컴포넌트는 직역하면 부품이지만, 개발자 사이에서는 컴포넌트라는 말이 표준어처럼 굳어져 있습니다. 프로그래머에게 컴포넌트는 소프트웨어의 독립적인 기능 단위를 뜻하고, 디자이너는 재사용할 수 있는 화면 요소를 컴포넌트라고 부르기도 합니다.</p>
