@@ -1,6 +1,6 @@
 # 라이선스
 
-© 2026 B3 (GitHub: [tuiella](https://github.com/tuiella))
+© 2026 B3 (301스튜디오, GitHub: [tuiella](https://github.com/tuiella))
 
 이 저장소의 글, 그림, 시연 코드는 [크리에이티브 커먼즈 저작자표시-비영리 4.0 국제(CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/deed.ko) 라이선스를 따릅니다. 출처를 밝히면 비영리 목적으로 공유하고 고쳐 쓸 수 있습니다. 상업적으로 쓰려면 먼저 허락을 받아야 합니다.
 
