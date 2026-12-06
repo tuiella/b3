@@ -15,3 +15,5 @@
 모든 시연은 각 페이지 안의 코드로 그립니다. 색은 GrafxKid의 Sweetie 16 팔레트입니다.
 본 콘텐츠에는 (주)HS효성의 HS HYOSUNG 서체가 사용되었습니다.
 UI 용어집의 게임 화면 글꼴은 던파 비트비트체 v2(ⓒ NEOPLE inc.)이며, 라이선스는 [ui/fonts/DNFBitBit-LICENSE.txt](ui/fonts/DNFBitBit-LICENSE.txt)에 있습니다.
+
+라이선스는 [LICENSE.md](LICENSE.md)에 있습니다. 글과 시연은 CC BY-NC 4.0이고, 글꼴과 일부 자산은 각자의 라이선스를 따릅니다.
