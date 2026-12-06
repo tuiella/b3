@@ -43,11 +43,14 @@
   };
 
   // 항목: 화면 가운데 10% 띠를 지나면 읽힘(reach), 띠 안에 있던 시간이 머문 초(dwell)
-  const arts = [...document.querySelectorAll('article.term[id]')];
+  // 칼럼의 항목(article.term)과 용어집의 카드(article.card)를 함께 센다. 워커가 항목 이름을 24자까지만 받아서 잘라 보낸다
+  const SEL = 'article.term[id],article.card[id],article.card[data-st]';
+  const key = a => (a.dataset.st || a.id).toLowerCase().replace(/[^a-z0-9_:-]/g, '').slice(0, 24).replace(/-$/, '');
+  const arts = [...document.querySelectorAll(SEL)];
   const seen = new Set();
   const io = new IntersectionObserver(es => {
     for (const e of es) {
-      const id = e.target.id;
+      const id = key(e.target);
       if (e.isIntersecting) {
         band.add(id);
         if (!seen.has(id)) { seen.add(id); q.push(['reach', id, '', arts.indexOf(e.target) + 1]); }
@@ -60,12 +63,12 @@
   // 시연 조작: 한 번 열 때 항목과 조작 종류마다 한 번만 센다
   const used = new Set();
   const ctl = (el, kind) => {
-    const a = el.closest('article.term[id]');
+    const a = el.closest(SEL);
     if (!a) return;
-    const k = a.id + '|' + kind;
+    const k = key(a) + '|' + kind;
     if (used.has(k)) return;
     used.add(k);
-    q.push(['ctl', a.id, kind, 1]);
+    q.push(['ctl', key(a), kind, 1]);
     if (q.length >= 20) send();
   };
   document.addEventListener('click', e => {
