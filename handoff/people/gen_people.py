@@ -1,7 +1,7 @@
 import re, sys
 src, out, tplp = sys.argv[1], sys.argv[2], sys.argv[3]
 t = open(src, encoding='utf-8').read()
-IDS = {'미야모토 시게루':'miyamoto','코지마 히데오':'kojima','송재경':'songjk','김동건':'kimdg','타이난 실베스터':'tynan','토비 폭스':'tobyfox','시드 마이어':'sidmeier','윌 라이트':'willwright','존 카맥':'carmack','리처드 개리엇':'garriott','이정웅':'leejw','김창한':'kimch','ZUN':'zun',
+IDS = {'미야모토 시게루':'miyamoto','코지마 히데오':'kojima','송재경':'songjk','김동건':'kimdg','타이난 실베스터':'tynan','토비 폭스':'tobyfox','시드 마이어':'sidmeier','윌 라이트':'willwright','존 카맥':'carmack','리처드 개리엇':'garriott','이정웅':'leejw','김창한':'kimch','ZUN':'zun','미야자키 히데타카':'miyazaki',
 '페이커':'faker','플래시':'flash','s1mple':'s1mple','무릎':'knee','우메하라 다이고':'daigo','꼬마':'kkoma','Thresh':'thresh','Fatal1ty':'fatal1ty','임요환':'limyh','게구리':'geguri','마이크 우야마':'uyama','풍월량':'pungwol','서새봄':'saebom',
 '도티':'ddotty','전용준':'jeonyj','클템':'cloudtemplar','이와타 사토루':'iwata','게이브 뉴웰':'gaben','김정주':'kimjj'}
 lede = t.split('\n\n')[1]
