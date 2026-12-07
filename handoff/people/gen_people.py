@@ -69,6 +69,7 @@ for p in parts:
             if mid: facts += f'\n   <div><dt>한 일</dt><dd>{mid}</dd></div>'
             facts += f'\n   <div><dt>알면 보이는 것</dt><dd>{last}</dd></div>'
             sec.append(f' <article class="term" id="{pid}">\n{hh}\n  <p class="one">{first}</p>\n  <dl class="facts">{facts}\n  </dl>\n </article>\n')
+    if not items: items=['  <li><a href="#p'+pno+'">작성 중</a></li>']
     toc.append(f' <div><h2>{pno}장 {ptitle}</h2><ol>\n' + '\n'.join(items) + '\n </ol></div>')
     body.append(f'<section class="part" aria-labelledby="p{pno}">\n <h2 id="p{pno}">{pno}장 {ptitle}</h2>\n' + '\n'.join(sec) + '</section>\n')
 tpl = open(tplp, encoding='utf-8').read()
