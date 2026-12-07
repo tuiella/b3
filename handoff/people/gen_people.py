@@ -25,7 +25,7 @@ for p in parts:
                 lines = [l[2:].strip() for l in seg.strip().split('\n')]
                 title = lines[0].strip('*')
                 bps = ''.join(f'<p>{x.strip()}</p>' for x in ' '.join(lines[1:]).split('<br>') if x.strip())
-                pers.append(('BOX', f' <aside class="box"><small>상자</small><h4>{title}</h4>{bps}</aside>\n'))
+                pers.append(('BOX', f' <aside class="box"><small>함께 보기</small><h4>{title}</h4>{bps}</aside>\n'))
             else:
                 pers += [('PER', x) for x in re.split(r'^#### ', seg, flags=re.M)[1:]]
         for kind, per in pers:
