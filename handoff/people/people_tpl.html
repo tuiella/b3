@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당신이 알아야 할 게임계 인물</title>
+<meta name="description" content="게임을 만든 사람, 이긴 사람, 보여준 사람, 판을 움직인 사람. 기사와 방송, 커뮤니티에서 자꾸 나오는 게임계 인물 27명을 네 갈래로 소개합니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../light/shared.css">
+<style>
+/* 이 글에서만 쓰는 부품. 색은 Sweetie 16 */
+.toc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}}
+.toc a{font-size:16px;padding:10px 4px}
+.prose{margin-top:18px;max-width:var(--measure)}
+.prose p{margin:0 0 14px}
+.one small{margin:0 0 2px;color:var(--accent);font-weight:700}
+.shift{margin:22px 0 0;max-width:var(--measure);display:grid;gap:0}
+.shift>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.shift>div:first-child{border-top:0;padding-top:0}
+.shift dt{font-size:14px;font-weight:700;line-height:1.7;color:var(--muted)}
+.shift .s-turn dt{color:var(--accent)}
+.shift .s-after dt{color:var(--good)}
+.shift dd{margin:0}
+.shift dd p{margin:0 0 12px}
+.shift dd p:last-child{margin:0}
+@media (max-width:520px){.shift>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+.shift+.works{margin-top:18px}
+.works{margin:4px 0 0;max-width:var(--measure)}
+.works h4{margin:0 0 6px;font-size:13px;font-weight:700;color:var(--accent)}
+.works ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.works li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.works b{font-weight:600}
+.works span{color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:520px){.works li{grid-template-columns:minmax(0,1fr);gap:2px}}
+.box{margin:44px 0 0;max-width:var(--measure);padding:16px 20px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px}
+.box small{display:block;margin:0 0 2px;font-size:12px;font-weight:700;color:var(--accent)}
+.box h4{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.5}
+.box p{margin:0 0 10px}
+.box p:last-child{margin:0}
+.sub{margin:56px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sub+.term{margin-top:12px}
+@media (min-width:521px){.facts>div{grid-template-columns:120px minmax(0,1fr)}}
+/* 첫 화면: 연표 */
+.line{margin-top:36px;padding:24px 24px 20px;border-radius:10px;background:var(--frame);color:#f4f4f4;box-shadow:var(--shadow)}
+.line .controls{margin-top:0}
+.line .btn{background:transparent;color:#f4f4f4;border-color:#566c86}
+.line .btn:hover{border-color:#f4f4f4}
+.line .btn[aria-pressed="true"]{background:#f4f4f4;color:#1a1c2c;border-color:#f4f4f4}
+.line ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px}
+@media (max-width:860px){.line ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.line ol{grid-template-columns:minmax(0,1fr)}}
+.line li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid #333c57;font-size:15px;line-height:1.5}
+.line li[hidden]{display:none}
+.line time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--c)}
+.line a{text-decoration:none}
+.line a:hover{text-decoration:underline}
+.line li[data-g="make"]{--c:#ffcd75}.line li[data-g="play"]{--c:#a7f070}.line li[data-g="show"]{--c:#73eff7}.line li[data-g="move"]{--c:#ef7d57}
+.line .count{margin:12px 0 0;font-size:13px;font-weight:700;color:#94b0c2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-link" href="../">B3 아티클 모음</a>
+
+<header class="top">
+ <p class="series">게임계 인물집</p>
+ <h1>당신이 알아야 할 게임계 인물</h1>
+ <p class="lede">@@LEDE@@</p>
+ <div class="line" id="line">
+  <div class="controls" id="line-ctl" role="group" aria-label="연표 갈래 고르기">
+   <button class="btn" type="button" data-g="all" aria-pressed="true">전체</button>
+   <button class="btn" type="button" data-g="make" aria-pressed="false">만드는 사람</button>
+   <button class="btn" type="button" data-g="play" aria-pressed="false">플레이하는 사람</button>
+   <button class="btn" type="button" data-g="show" aria-pressed="false">보여주는 사람</button>
+   <button class="btn" type="button" data-g="move" aria-pressed="false">판을 움직이는 사람</button>
+  </div>
+  <ol id="line-list">
+   <li data-g="make"><time>1981</time><a href="#miyamoto">미야모토 시게루, 동키콩</a></li>
+   <li data-g="make"><time>1987</time><a href="#kojima">코지마 히데오, 메탈 기어</a></li>
+   <li data-g="make"><time>1989</time><a href="#willwright">윌 라이트, 심시티</a></li>
+   <li data-g="make"><time>1991</time><a href="#sidmeier">시드 마이어, 문명</a></li>
+   <li data-g="make"><time>1993</time><a href="#carmack">존 카맥, 둠</a></li>
+   <li data-g="move"><time>1994</time><a href="#kimjj">김정주, 넥슨 창업</a></li>
+   <li data-g="make"><time>1996</time><a href="#songjk">송재경, 바람의나라</a></li>
+   <li data-g="move"><time>1996</time><a href="#gaben">게이브 뉴웰, 밸브 창업</a></li>
+   <li data-g="make"><time>1997</time><a href="#garriott">리처드 개리엇, 울티마 온라인</a></li>
+   <li data-g="play"><time>1997</time><a href="#thresh">Thresh, Red Annihilation 우승과 페라리</a></li>
+   <li data-g="make"><time>1998</time><a href="#songjk">송재경, 리니지</a></li>
+   <li data-g="move"><time>2002</time><a href="#iwata">이와타 사토루, 닌텐도 사장</a></li>
+   <li data-g="make"><time>2002</time><a href="#zun">ZUN, 동방홍마향</a></li>
+   <li data-g="play"><time>2002</time><a href="#limyh">임요환, 첫 억대 연봉 계약</a></li>
+   <li data-g="move"><time>2003</time><a href="#gaben">게이브 뉴웰, 스팀</a></li>
+   <li data-g="make"><time>2004</time><a href="#kimdg">김동건, 마비노기</a></li>
+   <li data-g="play"><time>2004</time><a href="#fatal1ty">Fatal1ty, 이름을 단 게이밍 메인보드</a></li>
+   <li data-g="move"><time>2006</time><a href="#iwata">이와타 사토루, Wii</a></li>
+   <li data-g="play"><time>2010</time><a href="#uyama">마이크 우야마, 첫 Games Done Quick</a></li>
+   <li data-g="make"><time>2012</time><a href="#leejw">이정웅, 애니팡 for Kakao</a></li>
+   <li data-g="play"><time>2013</time><a href="#faker">페이커, 데뷔와 첫 롤드컵 우승</a></li>
+   <li data-g="make"><time>2015</time><a href="#tobyfox">토비 폭스, 언더테일</a></li>
+   <li data-g="show"><time>2015</time><a href="#ddotty">도티, 샌드박스네트워크 공동 창업</a></li>
+   <li data-g="make"><time>2017</time><a href="#kimch">김창한, 배틀그라운드</a></li>
+   <li data-g="make"><time>2018</time><a href="#tynan">타이난 실베스터, 림월드 정식 출시</a></li>
+   <li data-g="play"><time>2018</time><a href="#geguri">게구리, 오버워치 리그 첫 여성 선수</a></li>
+   <li data-g="make"><time>2019</time><a href="#kojima">코지마 히데오, 데스 스트랜딩</a></li>
+   <li data-g="play"><time>2024</time><a href="#faker">페이커, LoL 명예의 전당 첫 헌액</a></li>
+  </ol>
+  <p class="count" id="line-n" aria-live="polite"></p>
+ </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+@@TOC@@
+</nav>
+
+@@BODY@@
+
+<footer>
+ <p>인물 정보는 2026년 12월 기준입니다.</p>
+ <p>© 2026 B3. 글과 시연은 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" rel="license" style="color:inherit">CC BY-NC 4.0</a>으로 공개합니다. 글꼴과 일부 자산은 제외합니다.</p>
+</footer>
+</div>
+
+<script>
+(() => {
+  const ctl = document.getElementById('line-ctl'), items = [...document.querySelectorAll('#line-list li')], out = document.getElementById('line-n');
+  const show = g => {
+    let k = 0;
+    for (const li of items) { const on = g === 'all' || li.dataset.g === g; li.hidden = !on; if (on) k++; }
+    for (const b of ctl.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.g === g);
+    out.textContent = '사건 ' + k + '개';
+  };
+  ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.g); });
+  show('all');
+})();
+</script>
+<script src="../stats.js?v=2" data-p="people" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb9c31f861f94b378f5ca0eb41d716d7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
