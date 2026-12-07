@@ -34,8 +34,9 @@
 .works b{font-weight:600}
 .works span{color:var(--muted);font-variant-numeric:tabular-nums}
 @media (max-width:520px){.works li{grid-template-columns:minmax(0,1fr);gap:2px}}
-.box{margin:44px 0 0;max-width:var(--measure);padding:16px 20px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px}
-.box small{display:block;margin:0 0 2px;font-size:12px;font-weight:700;color:var(--accent)}
+:root{--see:#3b5dc9;--see-soft:#3b5dc910}:root[data-theme="dark"]{--see:#41a6f6;--see-soft:#41a6f614}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--see:#41a6f6;--see-soft:#41a6f614}}
+.box{margin:44px 0 0;max-width:var(--measure);padding:16px 20px 18px;border:1px solid var(--line);border-left:3px solid var(--see);border-radius:6px;background:var(--see-soft)}
+.box small{display:block;margin:0 0 2px;font-size:12px;font-weight:700;color:var(--see)}
 .box h4{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.5}
 .box p{margin:0 0 10px}
 .box p:last-child{margin:0}
