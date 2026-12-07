@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>당신이 알아야 할 게임계 인물</title>
+<meta name="description" content="게임을 만든 사람, 이긴 사람, 보여준 사람, 판을 움직인 사람. 기사와 방송, 커뮤니티에서 자꾸 나오는 게임계 인물 20명을 네 갈래로 소개합니다.">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../light/shared.css">
+<style>
+/* 이 글에서만 쓰는 부품. 색은 Sweetie 16 */
+.toc{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:860px){.toc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.toc{grid-template-columns:minmax(0,1fr)}}
+.toc a{font-size:16px;padding:10px 4px}
+.sub{margin:56px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.sub+.term{margin-top:12px}
+@media (min-width:521px){.facts>div{grid-template-columns:120px minmax(0,1fr)}}
+/* 첫 화면: 연표 */
+.line{margin-top:36px;padding:24px 24px 20px;border-radius:10px;background:var(--frame);color:#f4f4f4;box-shadow:var(--shadow)}
+.line .controls{margin-top:0}
+.line .btn{background:transparent;color:#f4f4f4;border-color:#566c86}
+.line .btn:hover{border-color:#f4f4f4}
+.line .btn[aria-pressed="true"]{background:#f4f4f4;color:#1a1c2c;border-color:#f4f4f4}
+.line ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 24px}
+@media (max-width:860px){.line ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.line ol{grid-template-columns:minmax(0,1fr)}}
+.line li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px solid #333c57;font-size:15px;line-height:1.5}
+.line li[hidden]{display:none}
+.line time{font-weight:700;font-variant-numeric:tabular-nums;color:var(--c)}
+.line a{text-decoration:none}
+.line a:hover{text-decoration:underline}
+.line li[data-g="make"]{--c:#ffcd75}.line li[data-g="play"]{--c:#a7f070}.line li[data-g="show"]{--c:#73eff7}.line li[data-g="move"]{--c:#ef7d57}
+.line .count{margin:12px 0 0;font-size:13px;font-weight:700;color:#94b0c2}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="hub-link" href="../">B3 아티클 모음</a>
+
+<header class="top">
+ <p class="series">게임계 인물집</p>
+ <h1>당신이 알아야 할 게임계 인물</h1>
+ <p class="lede">게임 이야기를 하다 보면 같은 이름이 계속 나옵니다. 게임을 만든 사람, 그 게임으로 이긴 사람, 그 게임을 보여준 사람, 그 게임을 파는 회사를 키운 사람입니다. 이 글은 네 갈래로 나눠 20명을 소개합니다. 이름을 알아 두면 기사, 방송, 커뮤니티에서 오가는 이야기를 따라가기 쉬워집니다.</p>
+ <div class="line" id="line">
+  <div class="controls" id="line-ctl" role="group" aria-label="연표 갈래 고르기">
+   <button class="btn" type="button" data-g="all" aria-pressed="true">전체</button>
+   <button class="btn" type="button" data-g="make" aria-pressed="false">만드는 사람</button>
+   <button class="btn" type="button" data-g="play" aria-pressed="false">플레이하는 사람</button>
+   <button class="btn" type="button" data-g="show" aria-pressed="false">보여주는 사람</button>
+   <button class="btn" type="button" data-g="move" aria-pressed="false">판을 움직이는 사람</button>
+  </div>
+  <ol id="line-list">
+   <li data-g="make"><time>1981</time><a href="#miyamoto">미야모토 시게루, 동키콩</a></li>
+   <li data-g="make"><time>1987</time><a href="#kojima">코지마 히데오, 메탈 기어</a></li>
+   <li data-g="move"><time>1994</time><a href="#kimjj">김정주, 넥슨 창업</a></li>
+   <li data-g="make"><time>1996</time><a href="#songjk">송재경, 바람의나라</a></li>
+   <li data-g="move"><time>1996</time><a href="#gaben">게이브 뉴웰, 밸브 창업</a></li>
+   <li data-g="make"><time>1998</time><a href="#songjk">송재경, 리니지</a></li>
+   <li data-g="move"><time>2002</time><a href="#iwata">이와타 사토루, 닌텐도 사장</a></li>
+   <li data-g="move"><time>2003</time><a href="#gaben">게이브 뉴웰, 스팀</a></li>
+   <li data-g="make"><time>2004</time><a href="#kimdg">김동건, 마비노기</a></li>
+   <li data-g="play"><time>2004</time><a href="#daigo">우메하라 다이고, EVO Moment 37</a></li>
+   <li data-g="move"><time>2006</time><a href="#iwata">이와타 사토루, Wii</a></li>
+   <li data-g="play"><time>2013</time><a href="#faker">페이커, 데뷔와 첫 롤드컵 우승</a></li>
+   <li data-g="play"><time>2013</time><a href="#knee">무릎, 첫 EVO 우승</a></li>
+   <li data-g="make"><time>2015</time><a href="#tobyfox">토비 폭스, 언더테일</a></li>
+   <li data-g="show"><time>2015</time><a href="#ddotty">도티, 샌드박스네트워크 공동 창업</a></li>
+   <li data-g="make"><time>2018</time><a href="#tynan">타이난 실베스터, 림월드 정식 출시</a></li>
+   <li data-g="make"><time>2019</time><a href="#kojima">코지마 히데오, 데스 스트랜딩</a></li>
+   <li data-g="play"><time>2021</time><a href="#s1mple">s1mple, PGL 스톡홀름 메이저 우승</a></li>
+   <li data-g="play"><time>2023</time><a href="#kkoma">꼬마, 아시안게임 금메달</a></li>
+   <li data-g="play"><time>2025</time><a href="#faker">페이커, 롤드컵 첫 3연패</a></li>
+   <li data-g="play"><time>2025</time><a href="#knee">무릎, EVO 네 번째 우승</a></li>
+  </ol>
+  <p class="count" id="line-n" aria-live="polite"></p>
+ </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+ <div><h2>1장 만드는 사람</h2><ol>
+  <li><a href="#miyamoto"><span>01</span>미야모토 시게루</a></li>
+  <li><a href="#kojima"><span>02</span>코지마 히데오</a></li>
+  <li><a href="#songjk"><span>03</span>송재경</a></li>
+  <li><a href="#kimdg"><span>04</span>김동건</a></li>
+  <li><a href="#tynan"><span>05</span>타이난 실베스터</a></li>
+  <li><a href="#tobyfox"><span>06</span>토비 폭스</a></li>
+ </ol></div>
+ <div><h2>2장 플레이하는 사람</h2><ol>
+  <li><a href="#faker"><span>07</span>페이커</a></li>
+  <li><a href="#flash"><span>08</span>플래시</a></li>
+  <li><a href="#s1mple"><span>09</span>s1mple</a></li>
+  <li><a href="#knee"><span>10</span>무릎</a></li>
+  <li><a href="#daigo"><span>11</span>우메하라 다이고</a></li>
+  <li><a href="#kkoma"><span>12</span>꼬마</a></li>
+ </ol></div>
+ <div><h2>3장 보여주는 사람</h2><ol>
+  <li><a href="#pungwol"><span>13</span>풍월량</a></li>
+  <li><a href="#saebom"><span>14</span>서새봄</a></li>
+  <li><a href="#ddotty"><span>15</span>도티</a></li>
+  <li><a href="#jeonyj"><span>16</span>전용준</a></li>
+  <li><a href="#cloudtemplar"><span>17</span>클템</a></li>
+ </ol></div>
+ <div><h2>4장 판을 움직이는 사람</h2><ol>
+  <li><a href="#iwata"><span>18</span>이와타 사토루</a></li>
+  <li><a href="#gaben"><span>19</span>게이브 뉴웰</a></li>
+  <li><a href="#kimjj"><span>20</span>김정주</a></li>
+ </ol></div>
+</nav>
+
+<section class="part" aria-labelledby="p1">
+ <h2 id="p1">1장 만드는 사람</h2>
+ <h3 class="sub">거장 개발자</h3>
+ <article class="term" id="miyamoto">
+  <div class="term-head"><span class="no">01</span><h3>미야모토 시게루</h3><span class="en">宮本茂</span></div>
+  <p class="one">1977년 닌텐도에 입사해 동키콩(1981), 슈퍼 마리오 브라더스(1985), 젤다의 전설(1986)을 만들었습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>점프 한 번, 칼 한 번을 휘두르는 손맛을 먼저 잡고 그 위에 스테이지를 얹는 방식으로 유명합니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>닌텐도 게임이 설명서 없이도 손에 익는 이유가 이 사람의 작업 방식에 있습니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="kojima">
+  <div class="term-head"><span class="no">02</span><h3>코지마 히데오</h3><span class="en">小島秀夫</span></div>
+  <p class="one">코나미에서 메탈 기어(1987)로 잠입 액션 장르를 열었고, 2015년 코나미를 나와 코지마 프로덕션을 세운 뒤 데스 스트랜딩(2019)을 냈습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>긴 컷신, 영화 배우 캐스팅, 게임 밖까지 이어지는 수수께끼 같은 홍보가 그의 표시입니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>게임 표지에 회사 이름보다 개발자 이름이 크게 걸리는 경우가 왜 드문지, 그리고 그게 가능하려면 무엇이 필요한지 이 사람을 보면 알 수 있습니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">한국 게임의 뿌리</h3>
+ <article class="term" id="songjk">
+  <div class="term-head"><span class="no">03</span><h3>송재경</h3><span class="en"></span></div>
+  <p class="one">넥슨 공동 창업자로 바람의나라(1996)를 만들었고, 엔씨소프트로 옮겨 리니지(1998)를 개발했습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>이후 XL게임즈를 세워 아키에이지(2013)를 냈습니다. 혈맹, 공성전, 아이템 거래로 굴러가는 한국 MMORPG의 원형이 이 사람의 손에서 나왔습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>지금 한국 모바일 MMORPG의 과금 구조를 이야기할 때도 출발점은 리니지입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="kimdg">
+  <div class="term-head"><span class="no">04</span><h3>김동건</h3><span class="en"></span></div>
+  <p class="one">넥슨 데브캣 스튜디오를 이끌며 마비노기(2004)를 만들었습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>마비노기는 몬스터를 잡지 않아도 양털을 깎고, 옷을 만들고, 광장에서 악기를 연주하며 지낼 수 있는 게임입니다. 리니지가 싸움으로 사람을 모았다면 마비노기는 생활로 사람을 모았습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>한국 온라인 게임이 전투 하나로만 크지 않았다는 증거가 이 게임과 이 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">인디 개발자</h3>
+ <article class="term" id="tynan">
+  <div class="term-head"><span class="no">05</span><h3>타이난 실베스터</h3><span class="en">Tynan Sylvester</span></div>
+  <p class="one">Irrational Games에서 바이오쇼크 인피니트 개발에 참여했고, 독립해 루데온 스튜디오를 세워 림월드(2018 정식 출시)를 만들었습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>게임 디자인 책 『Designing Games』(2013)의 저자이기도 합니다. 림월드는 정착민들이 다치고, 싸우고, 실연하는 사건을 시스템이 만들어 내고 플레이어가 그걸 이야기로 기억하게 만듭니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>작가가 쓴 대본 없이도 이야기가 생기는 게임을 만들고 싶다면 가장 먼저 읽을 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="tobyfox">
+  <div class="term-head"><span class="no">06</span><h3>토비 폭스</h3><span class="en">Toby Fox</span></div>
+  <p class="one">언더테일(2015)의 기획, 프로그래밍, 시나리오, 음악을 대부분 혼자 맡았습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>이후 델타룬을 챕터 단위로 내고 있습니다. 언더테일은 몬스터를 죽이지 않고 끝까지 갈 수 있고, 플레이어가 무엇을 했는지 게임이 기억했다가 대사로 돌려줍니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>예산과 인력이 작아도 플레이어의 선택 하나하나에 반응을 붙이면 수백만 명이 기억하는 게임이 된다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+</section>
+
+<section class="part" aria-labelledby="p2">
+ <h2 id="p2">2장 플레이하는 사람</h2>
+ <h3 class="sub">프로게이머</h3>
+ <article class="term" id="faker">
+  <div class="term-head"><span class="no">07</span><h3>페이커</h3><span class="en">Faker, 이상혁</span></div>
+  <p class="one">2013년 SK텔레콤 T1으로 데뷔한 리그 오브 레전드 미드 라이너입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>같은 팀에서만 뛰며 월드 챔피언십(롤드컵)을 2013, 2015, 2016, 2023, 2024, 2025년 여섯 번 우승했습니다. 2025년 우승은 롤드컵 첫 3연패였습니다. 10년 넘게 정상권에 있었다는 사실이 이 사람을 다른 선수와 가르는 기록입니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>e스포츠 선수의 전성기가 짧다는 통념을 가장 오래 깨고 있는 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="flash">
+  <div class="term-head"><span class="no">08</span><h3>플래시</h3><span class="en">Flash, 이영호</span></div>
+  <p class="one">스타크래프트: 브루드 워 테란 선수로, KT 롤스터에서 뛰며 '최종병기'로 불렸습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>상대 빌드를 읽고 자원과 병력을 한 치 오차 없이 굴리는 운영으로 스타리그와 MSL 우승을 여러 번 차지했습니다. 지금도 스타크래프트 팬들이 역대 최강을 꼽을 때 가장 자주 나오는 이름입니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>1대1 전략 게임에서 준비와 반복 연습이 어디까지 갈 수 있는지 보여준 선수입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="s1mple">
+  <div class="term-head"><span class="no">09</span><h3>s1mple</h3><span class="en">Oleksandr Kostyliev</span></div>
+  <p class="one">우크라이나 출신 카운터 스트라이크 선수입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>Natus Vincere(NaVi)에서 2021년 PGL 스톡홀름 메이저를 우승했고, 2026년에는 BC.Game 소속으로 뛰고 있습니다. 저격총(AWP)과 소총을 가리지 않고 혼자 라운드를 뒤집는 장면이 많아 CS 역대 최고 선수 후보로 자주 꼽힙니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>다섯 명이 맞춰 움직이는 FPS에서도 한 사람의 에임이 판을 바꿀 수 있다는 걸 보여준 선수입니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">격투게임</h3>
+ <article class="term" id="knee">
+  <div class="term-head"><span class="no">10</span><h3>무릎</h3><span class="en">Knee, 배재민</span></div>
+  <p class="one">철권 선수로, 세계 최대 격투게임 대회 EVO에서 2013, 2018(EVO Japan), 2022, 2025(EVO Japan)년 네 번 우승했습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>동네 오락실에서 시작해 철권 세계 최강자 소리를 듣게 된 선수입니다. 한 캐릭터에 머물지 않고 대회마다 상대에 맞춰 여러 캐릭터를 꺼냅니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>격투게임이 반사신경보다 프레임 지식과 상대 습관 읽기로 이기는 게임이라는 걸 그의 경기에서 확인할 수 있습니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="daigo">
+  <div class="term-head"><span class="no">11</span><h3>우메하라 다이고</h3><span class="en">梅原大吾</span></div>
+  <p class="one">스트리트 파이터 시리즈의 일본 선수입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>EVO 2004에서 체력이 거의 남지 않은 상태로 상대의 연속 필살기를 한 타도 빠짐없이 막아내고 역전한 장면은 'EVO Moment 37'로 불리며 격투게임 역사상 가장 유명한 장면이 됐습니다. 일본 최초의 프로게이머 계약 선수로도 알려져 있습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>영상 하나가 장르 전체의 팬을 늘릴 수 있다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">감독</h3>
+ <article class="term" id="kkoma">
+  <div class="term-head"><span class="no">12</span><h3>꼬마</h3><span class="en">kkOma, 김정균</span></div>
+  <p class="one">선수로는 크게 이름을 남기지 못했지만 2013년 SK텔레콤 T1 코치로 합류해 2013, 2015, 2016년 롤드컵 우승을 함께했습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>2023년 항저우 아시안게임 국가대표 감독으로 금메달을 땄고, 같은 해 11월 T1 감독으로 돌아와 2024, 2025년 롤드컵 우승을 이끌었습니다. 2026년 11월 T1과 계약이 끝났습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>스타 선수가 모인 팀도 밴픽 준비, 컨디션 관리, 선수 사이 조율을 맡는 감독에 따라 결과가 갈린다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+</section>
+
+<section class="part" aria-labelledby="p3">
+ <h2 id="p3">3장 보여주는 사람</h2>
+ <h3 class="sub">스트리머</h3>
+ <article class="term" id="pungwol">
+  <div class="term-head"><span class="no">13</span><h3>풍월량</h3><span class="en"></span></div>
+  <p class="one">아프리카TV와 트위치를 거쳐 지금은 네이버의 치지직에서 방송하는 게임 스트리머입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>대작 신작부터 작은 인디 게임, 오래된 고전까지 장르를 가리지 않고 엔딩까지 플레이하는 방송으로 오래 사랑받았습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>스트리머가 처음 해 보는 게임을 엔딩까지 따라가는 방송이 게임 홍보 창구가 된다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="saebom">
+  <div class="term-head"><span class="no">14</span><h3>서새봄</h3><span class="en"></span></div>
+  <p class="one">트위치 '서새봄냥' 채널로 알려졌고 지금은 치지직에서 방송하는 게임 스트리머입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>오버워치, 월드 오브 워크래프트, 리그 오브 레전드 같은 온라인 게임과 용과 같이, 파이널 판타지 같은 콘솔 게임을 오가며 방송했고, 새벽 라디오 방송처럼 게임 없이 시청자와 이야기하는 시간도 꾸준히 가졌습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>게임 방송의 인기가 플레이 실력만으로 정해지지 않는다는 걸 보여주는 사례입니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">유튜버</h3>
+ <article class="term" id="ddotty">
+  <div class="term-head"><span class="no">15</span><h3>도티</h3><span class="en"></span></div>
+  <p class="one">마인크래프트 영상으로 초등학생 시청자를 크게 모은 유튜버입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>2015년 MCN 회사 샌드박스네트워크를 공동 창업했습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>게임 영상이 아이들에게는 TV 만화 같은 역할을 한다는 걸 일찍 보여줬고, 개인 채널이 회사와 캐릭터 사업으로 커질 수 있다는 것도 증명했습니다.</dd></div>
+  </dl>
+ </article>
+
+ <h3 class="sub">해설, 캐스터</h3>
+ <article class="term" id="jeonyj">
+  <div class="term-head"><span class="no">16</span><h3>전용준</h3><span class="en"></span></div>
+  <p class="one">스타크래프트 리그 시절부터 리그 오브 레전드까지 20년 넘게 e스포츠 중계를 맡아 온 캐스터입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>결정적인 장면에서 터져 나오는 큰 목소리와 멘트가 경기 하이라이트 영상의 일부가 될 정도입니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>같은 경기라도 누가 중계하느냐에 따라 기억되는 장면이 달라진다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="cloudtemplar">
+  <div class="term-head"><span class="no">17</span><h3>클템</h3><span class="en">CloudTemplar, 이현우</span></div>
+  <p class="one">CJ 엔투스에서 뛴 리그 오브 레전드 정글러 출신 해설자입니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>은퇴 후 LCK 해설을 맡아 지금 어느 팀이 어떤 오브젝트를 노리는지, 왜 이 조합이 늦게 강해지는지를 시청자 눈높이로 풀어 줍니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>선수 경험이 있는 해설자가 경기를 처음 보는 사람도 따라오게 만드는 방법을 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+</section>
+
+<section class="part" aria-labelledby="p4">
+ <h2 id="p4">4장 판을 움직이는 사람</h2>
+ <h3 class="sub">경영자</h3>
+ <article class="term" id="iwata">
+  <div class="term-head"><span class="no">18</span><h3>이와타 사토루</h3><span class="en">岩田聡</span></div>
+  <p class="one">HAL 연구소 프로그래머 출신으로 2002년 닌텐도 사장이 됐고, 2015년 세상을 떠날 때까지 회사를 이끌었습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>그의 임기에 닌텐도는 터치스크린을 단 닌텐도 DS(2004)와 동작 인식 컨트롤러를 쓴 Wii(2006)를 냈습니다. 경쟁사가 그래픽 성능을 올릴 때 닌텐도는 게임을 안 하던 사람이 쓸 수 있는 조작으로 시장을 넓혔습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>플랫폼 회사의 경영 판단이 어떤 게임이 만들어질지를 정한다는 걸 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="gaben">
+  <div class="term-head"><span class="no">19</span><h3>게이브 뉴웰</h3><span class="en">Gabe Newell</span></div>
+  <p class="one">마이크로소프트를 나와 1996년 밸브를 공동 창업했고, 하프라이프(1998)와 스팀(2003)을 냈습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>스팀은 PC 게임의 구매, 다운로드, 업데이트, 커뮤니티를 한곳에 모은 플랫폼입니다. 지금 많은 인디 게임이 스팀 페이지 하나로 출시하고 위시리스트 수로 성패를 가늠합니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>개발자가 어디서, 어떤 조건으로 게임을 파는지를 정한 사람입니다.</dd></div>
+  </dl>
+ </article>
+
+ <article class="term" id="kimjj">
+  <div class="term-head"><span class="no">20</span><h3>김정주</h3><span class="en"></span></div>
+  <p class="one">1994년 넥슨을 창업했습니다.</p>
+  <dl class="facts">
+   <div><dt>한 일</dt><dd>넥슨은 바람의나라, 메이플스토리, 카트라이더를 서비스하고, 던전앤파이터를 만든 네오플을 인수하며 한국 최대 게임사 중 하나가 됐고, 2011년 일본 도쿄증권거래소에 상장했습니다. 게임은 무료로 하고 아이템을 파는 부분 유료화 모델을 일찍 자리 잡게 한 회사로도 꼽힙니다. 2022년 세상을 떠났습니다.</dd></div>
+   <div><dt>알면 보이는 것</dt><dd>한국 게임사가 개발사에서 출발해 퍼블리싱, 인수, 해외 상장으로 커지는 과정을 가장 먼저 보여준 사람입니다.</dd></div>
+  </dl>
+ </article>
+</section>
+
+
+<footer>
+ <p>인물 정보는 2026년 12월 기준입니다.</p>
+ <p>© 2026 B3. 글과 시연은 <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" rel="license" style="color:inherit">CC BY-NC 4.0</a>으로 공개합니다. 글꼴과 일부 자산은 제외합니다.</p>
+</footer>
+</div>
+
+<script>
+(() => {
+  const ctl = document.getElementById('line-ctl'), items = [...document.querySelectorAll('#line-list li')], out = document.getElementById('line-n');
+  const show = g => {
+    let k = 0;
+    for (const li of items) { const on = g === 'all' || li.dataset.g === g; li.hidden = !on; if (on) k++; }
+    for (const b of ctl.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.g === g);
+    out.textContent = '사건 ' + k + '개';
+  };
+  ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.g); });
+  show('all');
+})();
+</script>
+<script src="../stats.js?v=2" data-p="people" defer></script><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "eb9c31f861f94b378f5ca0eb41d716d7"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
