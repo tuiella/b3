@@ -8,6 +8,7 @@
 - 당신은 빛을 알아야 한다: https://tuiella.github.io/b3/light/
 - AI는 답하기 전에 무엇을 쓰는가: https://tuiella.github.io/b3/reasoning/
 - 다이나믹 라이트의 원리와 적용: https://tuiella.github.io/b3/light2/
+- 당신이 알아야 할 게임계 인물: https://tuiella.github.io/b3/people/
 - 픽셀 셰이딩 용어집: https://tuiella.github.io/b3/pixel/ (색 표현, 애니메이션과 리깅, 게임 그래픽 실무, 맵과 셰이더 포함)
 - UI 용어집: https://tuiella.github.io/b3/ui/
 - UI 원칙: https://tuiella.github.io/b3/ui/principles.html
