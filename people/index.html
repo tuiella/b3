@@ -41,15 +41,19 @@
 .box h4{margin:0 0 8px;font-size:16px;font-weight:700;line-height:1.5}
 .box p{margin:0 0 10px}
 .box p:last-child{margin:0}
-.sub{margin:56px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-.sub+.term{margin-top:12px}
+.sub{display:flex;align-items:center;gap:14px;margin:56px 0 0;font-size:15px;font-weight:700;color:var(--muted);letter-spacing:.02em;text-align:right}
+.sub::before{content:"";flex:1 1 0;min-width:24px;height:1px;background:var(--line)}
+.sub+.term{margin-top:0;border-top:0;padding-top:28px}
 @media (min-width:521px){.facts>div{grid-template-columns:120px minmax(0,1fr)}}
 /* 첫 화면: 연표 */
 .tl-sc{overflow-x:auto}.tl-sc svg{display:block;width:100%;min-width:960px;height:auto}.tl-sc a{cursor:pointer}.tl-sc a:hover .nm{text-decoration:underline}.tl-sc a:focus-visible{outline:2px solid #f4f4f4;outline-offset:2px}
-.more{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.more{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;margin:28px 0 0}
+.more::before,.more::after{content:"";flex:1 1 0;min-width:16px;height:1px;background:var(--line)}
+.more a{flex:0 0 auto}
 .more a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
 .more a:hover{border-color:var(--ink)}
 .line{margin-top:36px;padding:24px 24px 20px;border-radius:10px;background:var(--frame);color:#f4f4f4;box-shadow:var(--shadow)}
+.lede{font-weight:300;line-height:1.485;letter-spacing:-0.02em}
 /* 인물 사진 */
 .term-head:has(.faces){flex-wrap:nowrap;align-items:flex-end;gap:16px}
 .faces{display:flex;gap:6px;flex:0 0 auto}
