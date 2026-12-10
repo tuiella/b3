@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사양 조사 - B3</title>
+<meta name="description" content="버튼 하나로 이 브라우저가 알려 주는 기기 사양을 모아 B3에 보냅니다. 보내는 값은 화면에 그대로 보여 줍니다.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="../fonts/HSHyosung-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"HS Hyosung";src:url(../fonts/HSHyosung-Light.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"HS Hyosung";src:url(../fonts/HSHyosung-Medium.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"HS Hyosung";src:url(../fonts/HSHyosung-Bold.woff2) format("woff2");font-weight:600 800;font-display:swap}
+:root{
+ --font:"HS Hyosung","Noto Sans KR",sans-serif;
+ --bg:#f4f4f2;--surface:#ffffff;--ink:#1a1c2c;--muted:#566c86;--line:#dde1e7;--accent:#b13e53;--on-accent:#ffffff;--ok:#257179;
+ --shadow:0 1px 0 #1a1c2c0f,0 10px 30px -18px #1a1c2c55;
+}
+@media (prefers-color-scheme:dark){:root{--bg:#14151f;--surface:#1d1f2d;--ink:#eef0f4;--muted:#94a3b8;--line:#2c3042;--accent:#ef6f86;--on-accent:#14151f;--ok:#73eff7;--shadow:0 1px 0 #0000,0 10px 30px -18px #000c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.75 var(--font);word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:64px 16px 96px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.back{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+h1{margin:12px 0 0;font-weight:700;font-size:clamp(34px,6vw,52px);line-height:1.1;letter-spacing:-.025em}
+.lede{margin:16px 0 0;font-size:clamp(17px,2vw,19px);line-height:1.7;color:var(--muted)}
+.go{margin:32px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+button{font:700 17px/1 var(--font);min-height:52px;padding:0 24px;border-radius:12px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{background:var(--surface);border-color:var(--line);color:var(--muted);cursor:default}
+#status{margin:0;font-size:15px;font-weight:700;color:var(--muted)}
+#status.ok{color:var(--ok)}
+#status.bad{color:var(--accent)}
+section{margin-top:32px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 20px 12px}
+h2{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--accent)}
+dl{margin:0}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 16px;padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+dt{color:var(--muted)}
+dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+dd.none{color:var(--muted);font-weight:300}
+@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:32px;color:var(--muted);font-size:15px;line-height:1.7}
+.note h2{color:var(--ink)}
+.note ul{margin:0;padding-left:1.2em}
+.note p{margin:0 0 12px}
+</style></head><body><div class="wrap">
+<a class="back" href="../">B3 아티클 모음</a>
+<h1>사양 조사</h1>
+<p class="lede">버튼을 누르면 이 브라우저가 알려 주는 기기 사양을 모아 B3에 한 번 보냅니다. 보낸 값은 아래에 그대로 나옵니다. 글과 시연을 어떤 기기에 맞춰 만들지 정하는 데만 씁니다.</p>
+<div class="go">
+ <button id="run" type="button">내 사양 모아서 보내기</button>
+ <p id="status" role="status" aria-live="polite"></p>
+</div>
+<div id="out"></div>
+<div class="note">
+ <h2>모으는 것과 모으지 않는 것</h2>
+ <p>모으는 값은 운영 체제와 브라우저 종류, 논리 프로세서 수, 메모리 구간, 그래픽 카드 이름, 화면 크기와 주사율, 브라우저 그래픽 기능 지원 여부, 언어입니다. 이름, 계정, IP 주소, 쿠키, 방문을 이어 붙이는 번호는 받지도 저장하지도 않습니다. 버튼을 누르기 전에는 아무것도 보내지 않습니다.</p>
+ <p>스팀 설문에 있는 다음 항목은 브라우저가 알려 주지 않아서 모으지 못합니다.</p>
+ <ul>
+  <li>컴퓨터 제조업체와 메인보드 모델</li>
+  <li>CPU 이름, 제품군과 스테핑, 클럭, 물리 코어 수, SSE와 AVX 같은 명령어 지원</li>
+  <li>보안 부팅, TPM 버전, 파일 시스템</li>
+  <li>그래픽 드라이버 버전과 날짜, VRAM, 버스 종류, 모니터의 실제 크기와 정확한 개수</li>
+  <li>사운드 장치 이름, 정확한 RAM 용량</li>
+  <li>디스크 여유 공간, SSD와 HDD 개수, MAC 주소와 디스크 일련 번호 해시</li>
+ </ul>
+</div>
+</div>
+<script>
+// B3 사양 조사. 버튼을 누르면 브라우저가 알려 주는 값만 모아 화면에 보여 주고 b3-stats 워커의 /hw로 한 번 보낸다.
+// 쿠키와 저장소를 쓰지 않고, 방문을 구분하는 값도 만들지 않는다. 키 이름은 워커의 허용 목록과 맞춰야 한다.
+(() => {
+  const END = 'https://b3-stats.oceanworks.workers.dev/hw';
+  const run = document.getElementById('run'), status = document.getElementById('status'), out = document.getElementById('out');
+
+  const yn = v => v == null ? null : v ? '지원' : '지원 안 함';
+  const tryv = f => { try { return f(); } catch (e) { return null; } };
+  const timeout = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]).catch(() => null);
+
+  // 운영 체제와 브라우저. 크롬 계열은 UA-CH로 정확한 판을 주고, 나머지는 브라우저 문자열에서 읽는다
+  async function platform() {
+    const r = { os: null, osv: null, br: null, brv: null, arch: null, bits: null, mobile: null };
+    const ua = navigator.userAgent, d = navigator.userAgentData;
+    if (d) {
+      const h = await timeout(d.getHighEntropyValues(['platformVersion', 'architecture', 'bitness', 'fullVersionList']), 1500) || {};
+      r.os = d.platform || null; r.mobile = !!d.mobile;
+      r.arch = h.architecture || null; r.bits = h.bitness ? +h.bitness : null;
+      const major = parseInt(h.platformVersion, 10);
+      // 윈도우는 platformVersion 13부터가 11이다
+      if (r.os === 'Windows') r.osv = Number.isFinite(major) ? (major >= 13 ? '11' : major > 0 ? '10' : '8.1-') : null;
+      else r.osv = h.platformVersion ? h.platformVersion.split('.').slice(0, 2).join('.') : null;
+      const b = (h.fullVersionList || d.brands || []).filter(x => !/not.?a.?brand/i.test(x.brand));
+      const pick = b.find(x => !/chromium/i.test(x.brand)) || b[0];
+      if (pick) { r.br = pick.brand; r.brv = parseInt(pick.version, 10) || null; }
+      return r;
+    }
+    let m;
+    if ((m = ua.match(/Windows NT ([\d.]+)/))) { r.os = 'Windows'; r.osv = m[1] === '10.0' ? '10+' : m[1]; }
+    else if ((m = ua.match(/Android ([\d.]+)/))) { r.os = 'Android'; r.osv = m[1]; }
+    else if ((m = ua.match(/(?:iPhone|CPU) OS (\d+)[_.](\d+)/))) { r.os = /iPad/.test(ua) ? 'iPadOS' : 'iOS'; r.osv = m[1] + '.' + m[2]; }
+    else if ((m = ua.match(/Mac OS X (\d+)[_.](\d+)/))) { r.os = 'macOS'; r.osv = m[1] + '.' + m[2]; }
+    else if (/Linux/.test(ua)) r.os = 'Linux';
+    if ((m = ua.match(/Firefox\/(\d+)/))) { r.br = 'Firefox'; r.brv = +m[1]; }
+    else if ((m = ua.match(/Edg\/(\d+)/))) { r.br = 'Edge'; r.brv = +m[1]; }
+    else if ((m = ua.match(/Chrome\/(\d+)/))) { r.br = 'Chrome'; r.brv = +m[1]; }
+    else if ((m = ua.match(/Version\/(\d+).*Safari/))) { r.br = 'Safari'; r.brv = +m[1]; }
+    r.mobile = /Mobi|Android|iPhone/.test(ua);
+    if (/x86_64|Win64|x64|amd64/i.test(ua)) r.bits = 64;
+    return r;
+  }
+
+  // 그래픽 카드 이름은 WebGL의 디버그 확장에서 온다. 파이어폭스와 사파리는 뭉뚱그린 이름을 준다
+  function gl() {
+    const r = { webgl: false, webgl2: false, gpu: null, gpuv: null, glv: null, maxtex: null };
+    const c = document.createElement('canvas');
+    const g2 = tryv(() => c.getContext('webgl2'));
+    r.webgl2 = !!g2;
+    const g = g2 || tryv(() => document.createElement('canvas').getContext('webgl'));
+    r.webgl = !!g;
+    if (!g) return r;
+    const ext = g.getExtension('WEBGL_debug_renderer_info');
+    r.gpu = String(g.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : g.RENDERER) || '').slice(0, 120) || null;
+    r.gpuv = String(g.getParameter(ext ? ext.UNMASKED_VENDOR_WEBGL : g.VENDOR) || '').slice(0, 60) || null;
+    r.glv = String(g.getParameter(g.VERSION) || '').slice(0, 60) || null;
+    r.maxtex = g.getParameter(g.MAX_TEXTURE_SIZE) || null;
+    const lose = g.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return r;
+  }
+
+  async function webgpu() {
+    if (!navigator.gpu) return { webgpu: false, gpua: null };
+    const a = await timeout(navigator.gpu.requestAdapter(), 2000);
+    if (!a) return { webgpu: false, gpua: null };
+    const i = a.info || {};
+    return { webgpu: true, gpua: [i.vendor, i.architecture].filter(Boolean).join(' ').slice(0, 60) || null };
+  }
+
+  // 주사율은 화면 갱신 간격의 가운데 값으로 잰다. 탭이 가려져 있으면 재지 못한다
+  function hz() {
+    if (document.hidden) return Promise.resolve(null);
+    return timeout(new Promise(res => {
+      const ts = [];
+      const tick = t => {
+        ts.push(t);
+        if (ts.length < 40) return requestAnimationFrame(tick);
+        const ds = ts.slice(1).map((v, i) => v - ts[i]).sort((a, b) => a - b);
+        const mid = ds[ds.length >> 1];
+        res(mid > 0 ? Math.round(1000 / mid) : null);
+      };
+      requestAnimationFrame(tick);
+    }), 3000);
+  }
+
+  // WASM SIMD: 네이티브의 SSE 지원 여부에 가장 가까운 값
+  const simd = () => tryv(() => WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])));
+
+  async function collect() {
+    const [p, gpuInfo, rate, xr] = await Promise.all([
+      platform(), webgpu(), hz(),
+      navigator.xr ? timeout(navigator.xr.isSessionSupported('immersive-vr'), 1500) : Promise.resolve(false),
+    ]);
+    const g = gl();
+    const mq = q => matchMedia(q).matches;
+    return {
+      form: p.mobile ? 'mobile' : 'desktop',
+      touch: navigator.maxTouchPoints || 0,
+      cores: navigator.hardwareConcurrency || null,
+      arch: p.arch, bits: p.bits,
+      simd: simd(),
+      mem: navigator.deviceMemory || null,
+      os: p.os, osv: p.osv, br: p.br, brv: p.brv,
+      canvas: !!tryv(() => document.createElement('canvas').getContext('2d')),
+      offscreen: 'OffscreenCanvas' in window,
+      webgl: g.webgl, webgl2: g.webgl2, webgpu: gpuInfo.webgpu,
+      webnn: 'ml' in navigator,
+      vdec: 'VideoDecoder' in window, venc: 'VideoEncoder' in window,
+      gpu: g.gpu, gpuv: g.gpuv, gpua: gpuInfo.gpua, glv: g.glv, maxtex: g.maxtex,
+      sw: screen.width, sh: screen.height,
+      dpr: Math.round(devicePixelRatio * 100) / 100,
+      depth: screen.colorDepth || null,
+      hz: rate,
+      multi: typeof screen.isExtended === 'boolean' ? screen.isExtended : null,
+      hdr: mq('(dynamic-range: high)'),
+      gamut: mq('(color-gamut: rec2020)') ? 'rec2020' : mq('(color-gamut: p3)') ? 'p3' : 'srgb',
+      xr: xr == null ? null : !!xr,
+      lang: navigator.language || null,
+    };
+  }
+
+  // 화면에 보여 주는 이름. 스팀 설문의 묶음 순서를 따른다
+  const VIEW = [
+    ['컴퓨터 정보', [
+      ['폼 팩터', d => d.form === 'mobile' ? '모바일' : '데스크톱'],
+      ['터치 입력', d => d.touch ? '감지됨 (' + d.touch + '점)' : '없음'],
+    ]],
+    ['프로세서 정보', [
+      ['논리 프로세서', d => d.cores && d.cores + '개'],
+      ['아키텍처', d => d.arch && d.arch + (d.bits ? ' ' + d.bits + '비트' : '')],
+      ['WASM SIMD', d => yn(d.simd)],
+    ]],
+    ['운영 체제와 브라우저', [
+      ['운영 체제', d => d.os && d.os + (d.osv ? ' ' + d.osv : '') + (d.bits && !d.arch ? ' (' + d.bits + '비트)' : '')],
+      ['브라우저', d => d.br && d.br + (d.brv ? ' ' + d.brv : '')],
+      ['UI 언어', d => d.lang],
+    ]],
+    ['브라우저 그래픽 기능', [
+      ['Canvas', d => yn(d.canvas)], ['OffscreenCanvas', d => yn(d.offscreen)],
+      ['WebGL', d => yn(d.webgl)], ['WebGL2', d => yn(d.webgl2)], ['WebGPU', d => yn(d.webgpu)], ['WebNN', d => yn(d.webnn)],
+      ['Video Decode', d => yn(d.vdec)], ['Video Encode', d => yn(d.venc)],
+    ]],
+    ['그래픽 카드', [
+      ['그래픽 카드', d => d.gpu],
+      ['공급업체', d => d.gpuv],
+      ['WebGPU 어댑터', d => d.gpua],
+      ['WebGL 버전', d => d.glv],
+      ['최대 텍스처 크기', d => d.maxtex && d.maxtex + 'px'],
+    ]],
+    ['디스플레이', [
+      ['화면 크기', d => d.sw + ' x ' + d.sh + ' (배율 ' + d.dpr + ')'],
+      ['색상', d => d.depth && '픽셀당 ' + d.depth + '비트'],
+      ['새로 고침 빈도', d => d.hz && d.hz + 'Hz'],
+      ['모니터 여러 대', d => d.multi == null ? null : d.multi ? '예' : '아니오'],
+      ['HDR', d => yn(d.hdr)],
+      ['색 영역', d => d.gamut],
+    ]],
+    ['메모리', [
+      ['RAM', d => d.mem && '약 ' + d.mem + 'GB (브라우저가 구간으로 알려 줌)'],
+    ]],
+    ['VR 하드웨어', [
+      ['VR 헤드셋', d => d.xr == null ? null : d.xr ? '쓸 수 있음' : '검색 결과 없음'],
+    ]],
+  ];
+
+  function render(d) {
+    out.textContent = '';
+    for (const [title, rows] of VIEW) {
+      const sec = document.createElement('section'), h = document.createElement('h2'), dl = document.createElement('dl');
+      h.textContent = title;
+      for (const [name, f] of rows) {
+        const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        const v = tryv(() => f(d));
+        row.className = 'row'; dt.textContent = name;
+        dd.textContent = v == null || v === '' ? '알 수 없음' : v;
+        if (v == null || v === '') dd.className = 'none';
+        row.append(dt, dd); dl.append(row);
+      }
+      sec.append(h, dl); out.append(sec);
+    }
+  }
+
+  const say = (text, cls) => { status.textContent = text; status.className = cls || ''; };
+
+  run.addEventListener('click', async () => {
+    run.disabled = true;
+    say('모으는 중입니다.');
+    let data;
+    try { data = await collect(); }
+    catch (e) { say('사양을 읽지 못했습니다. 다시 눌러 주세요.', 'bad'); run.disabled = false; return; }
+    render(data);
+    say('보내는 중입니다.');
+    try {
+      // text/plain이라 사전 요청 없이 한 번에 간다
+      const res = await fetch(END, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'text/plain' } });
+      if (!res.ok) throw new Error(res.status);
+      run.textContent = '보냈습니다';
+      say('아래 값을 보냈습니다. 고맙습니다.', 'ok');
+    } catch (e) {
+      say('보내지 못했습니다. 아래 값은 이 화면에만 있습니다. 다시 눌러 주세요.', 'bad');
+      run.disabled = false;
+    }
+  });
+})();
+</script>
+</body></html>
